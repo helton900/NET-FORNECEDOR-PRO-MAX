@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NET FORNECEDOR PRO MAX</title>
+  <style>
+    /* Reset e base */
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background-color: #000;
+      color: #fff;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    header {
+      background-color: #111;
+      text-align: center;
+      padding: 20px 10px;
+      border-bottom: 2px solid #FFD700;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 1.8em;
+      color: #FFD700;
+    }
+    header p {
+      margin: 5px 0 0 0;
+      color: #ccc;
+      font-weight: bold;
+      font-size: 1em;
+    }
+
+    /* Menu abas */
+    .tabs-container {
+      background-color: #111;
+      display: flex;
+      justify-content: center;
+      border-bottom: 2px solid #FFD700;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      background: #222;
+      color: #fff;
+      border: none;
+      padding: 14px 20px;
+      cursor: pointer;
+      font-weight: bold;
+      font-size: 1em;
+      transition: background-color 0.3s ease;
+      margin: 4px 6px;
+      border-radius: 6px 6px 0 0;
+      flex: 1 1 140px;
+      max-width: 180px;
+    }
+    .tab-btn:hover {
+      background-color: #444;
+    }
+    .tab-btn.active {
+      background-color: #FFD700;
+      color: #000;
+      cursor: default;
+      box-shadow: inset 0 -4px 0 #000;
+    }
+
+    /* Conteúdo das abas */
+    .tab-content {
+      display: none;
+      padding: 20px 15px;
+      max-width: 600px;
+      margin: 0 auto;
+      flex-grow: 1;
+    }
+    .tab-content.active {
+      display: block;
+    }
+
+    /* Cards de pacotes e saldo */
+    .card {
+      background-color: #111;
+      border: 1px solid #444;
+      border-radius: 8px;
+      padding: 15px 20px;
+      margin: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .card p {
+      margin: 0;
+      font-weight: bold;
+      font-size: 1.1em;
+    }
+    .card button {
+      background-color: #FFD700;
+      border: none;
+      padding: 10px 18px;
+      font-weight: bold;
+      color: #000;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .card button:hover {
+      background-color: #e6c200;
+    }
+
+    /* Seção Pagamento e Contato */
+    .info-section p,
+    .info-section ul {
+      max-width: 600px;
+      margin: 10px auto;
+      line-height: 1.4em;
+      font-size: 1.1em;
+    }
+    .info-section ul {
+      list-style: none;
+      padding: 0;
+    }
+    .info-section li {
+      margin-bottom: 8px;
+    }
+    .info-section strong {
+      color: #FFD700;
+    }
+    .whatsapp-group-btn {
+      display: block;
+      width: fit-content;
+      margin: 20px auto 0 auto;
+      background-color: #25D366;
+      color: #fff;
+      font-weight: bold;
+      border: none;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-size: 1.1em;
+      cursor: pointer;
+      text-decoration: none;
+      text-align: center;
+      transition: background-color 0.3s ease;
+    }
+    .whatsapp-group-btn:hover {
+      background-color: #1ebe57;
+    }
+
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background-color: rgba(0,0,0,0.85);
+      justify-content: center;
+      align-items: center;
+      padding: 10px;
+    }
+    .modal-content {
+      background-color: #222;
+      padding: 25px 30px;
+      border-radius: 12px;
+      max-width: 420px;
+      width: 100%;
+      color: #fff;
+      position: relative;
+      box-shadow: 0 0 15px #FFD700;
+    }
+    .modal-content h3 {
+      margin-top: 0;
+      color: #FFD700;
+      font-size: 1.5em;
+      text-align: center;
+    }
+    .modal-content label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    .modal-content input,
+    .modal-content select,
+    .modal-content textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 6px;
+      border: none;
+      font-size: 1em;
+      resize: vertical;
+    }
+    .modal-content button[type="submit"] {
+      background-color: #FFD700;
+      border: none;
+      margin-top: 20px;
+      width: 100%;
+      padding: 12px;
+      font-weight: bold;
+      color: #000;
+      font-size: 1.1em;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    .modal-content button[type="submit"]:hover {
+      background-color: #e6c200;
+    }
+    .close-modal {
+      position: absolute;
+      top: 12px;
+      right: 15px;
+      font-size: 28px;
+      font-weight: bold;
+      cursor: pointer;
+      color: #fff;
+    }
+    .close-modal:hover {
+      color: #FFD700;
+    }
+
+    /* Rodapé */
+    footer {
+      background-color: #111;
+      text-align: center;
+      padding: 15px 10px;
+      font-size: 0.9em;
+      color: #666;
+      margin-top: auto;
+      border-top: 2px solid #222;
+    }
+
+    /* Responsividade */
+    @media (max-width: 480px) {
+      .tab-btn {
+        flex: 1 1 100%;
+        max-width: 100%;
+        margin: 5px 0;
+      }
+      .card {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .card button {
+        margin-top: 10px;
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>🔰 NET FORNECEDOR PRO MAX 🌍</h1>
+  <p>STOCK À 130MZN 💎</p>
+</header>
+
+<div class="tabs-container">
+  <button class="tab-btn active" data-tab="internet">🌐 PACOTES DE INTERNET</button>
+  <button class="tab-btn" data-tab="saldo">💳 SALDO VODACOM</button>
+  <button class="tab-btn" data-tab="pagamento">📲 PAGAMENTO</button>
+  <button class="tab-btn" data-tab="contato">📞 CONTATO</button>
+</div>
+
+<!-- Conteúdos das abas -->
+<div id="internet" class="tab-content active">
+  <!-- Pacotes Internet -->
+</div>
+
+<div id="saldo" class="tab-content">
+  <!-- Saldo Vodacom -->
+</div>
+
+<div id="pagamento" class="tab-content info-section">
+  <h2>Formas de Pagamento</h2>
+  <ul>
+    <li>📲 <strong>E-MOLA:</strong> 861863068 — <em>Matimula Bote</em></li>
+    <li>📲 <strong>M-PESA:</strong> 841260567 — <em>Matimula Bote</em></li>
+  </ul>
+  <p><strong>⚠️ Após a transferência, envie o comprovativo e o número beneficiário, obrigado.</strong></p>
+</div>
+
+<div id="contato" class="tab-content info-section">
+  <h2>Contato e Grupo de Revendedores</h2>
+  <a href="https://chat.whatsapp.com/HE5GCfZ1w9RCy4ETIzqBet?mode=ac_t" target="_blank" rel="noopener" class="whatsapp-group-btn">
+    🔗 Entrar no grupo de revendedores
+  </a>
+</div>
+
+<!-- Modal finalização compra -->
+<div class="modal" id="purchaseModal">
+  <div class="modal-content">
+    <span class="close-modal">&times;</span>
+    <h3>FINALIZAR COMPRA</h3>
+    <p><strong>Pacote:</strong> <span id="selectedPackage"></span></p>
+    <p><strong>Preço:</strong> <span id="selectedPrice"></span></p>
+    <form id="purchaseForm">
+      <label for="phoneNumber">Número (ex: 841234567)</label>
+      <input type="tel" id="phoneNumber" required pattern="[0-9]{9}" minlength="9" maxlength="9" placeholder="Seu número sem o código 258" />
+      
+      <label for="paymentMethod">Forma de Pagamento</label>
+      <select id="paymentMethod" required>
+        <option value="" disabled selected>Escolher</option>
+        <option value="M-PESA">M-PESA</option>
+        <option value="E-MOLA">E-MOLA</option>
+      </select>
+      
+      <label for="comprovativo">Comprovativo da Transferência</label>
+      <textarea id="comprovativo" rows="3" placeholder="Cole aqui o comprovativo ou o ID da transação" required></textarea>
+      
+      <button type="submit">Enviar pelo WhatsApp</button>
+    </form>
+  </div>
+</div>
+
+<footer>
+  Desenvolvido por Helton 🧑‍💻 — © 2025 NET FORNECEDOR PRO MAX
+</footer>
+
+<script>
+  // Dados pacotes internet e saldo
+  const pacotesInternet = [
+    { pacote: '10GB', preco: '130MT' },
+    { pacote: '20GB', preco: '260MT' },
+    { pacote: '30GB', preco: '390MT' },
+    { pacote: '40GB', preco: '520MT' },
+    { pacote: '50GB', preco: '650MT' },
+    { pacote: '60GB', preco: '780MT' },
+    { pacote: '70GB', preco: '910MT' },
+    { pacote: '80GB', preco: '1040MT' },
+    { pacote: '90GB', preco: '1170MT' },
+    { pacote: '100GB', preco: '1300MT' },
+  ];
+
+  const pacotesSaldo = [
+    { pacote: '100MT Saldo', preco: '85MT' },
+    { pacote: '200MT Saldo', preco: '170MT' },
+    { pacote: '300MT Saldo', preco: '255MT' },
+    { pacote: '500MT Saldo', preco: '410MT' },
+    { pacote: '1000MT Saldo', preco: '820MT' },
+  ];
+
+  // Função para criar cards dos pacotes
+  function criarCards(pacotes, containerId) {
+    const container = document.getElementById(containerId);
+    container.innerHTML = '';
+    pacotes.forEach(({ pacote, preco }) => {
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <p>${pacote}</p>
+        <p>${preco}</p>
+        <button onclick="abrirModal('${pacote}', '${preco}')">Comprar</button>
+      `;
+      container.appendChild(card);
+    });
+  }
+
+  // Criar as listas nas abas Internet e Saldo
+  criarCards(pacotesInternet, 'internet');
+  criarCards(pacotesSaldo, 'saldo');
+
+  // Controle das abas
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tab = btn.getAttribute('data-tab');
+      // Remove active
+      tabButtons.forEach(b => b.classList.remove('active'));
+      tabContents.forEach(c => c.classList.remove('active'));
+      // Add active na aba clicada
+      btn.classList.add('active');
+      document.getElementById(tab).classList.add('active');
+    });
+  });
+
+  // Modal
+  const modal = document.getElementById('purchaseModal');
+  const selectedPackageSpan = document.getElementById('selectedPackage');
+  const selectedPriceSpan = document.getElementById('selectedPrice');
+  const closeModalBtn = document.querySelector('.close-modal');
+  const purchaseForm = document.getElementById('purchaseForm');
+
+  function abrirModal(pacote, preco) {
+    selectedPackageSpan.textContent = pacote;
+    selectedPriceSpan.textContent = preco;
+    modal.style.display = 'flex';
+    document.getElementById('phoneNumber').focus();
+  }
+  closeModalBtn.addEventListener('click', () => {
+    modal.style.display = 'none';
+    purchaseForm.reset();
+  });
+
+  window.addEventListener('click', (e) => {
+    if (e.target === modal) {
+      modal.style.display = 'none';
+      purchaseForm.reset();
+    }
+  });
+
+  // Envio pelo WhatsApp
+  purchaseForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const phone = document.getElementById('phoneNumber').value.trim();
+    const method = document.getElementById('paymentMethod').value;
+    const comprovativo = document.getElementById('comprovativo').value.trim();
+    const pacote = selectedPackageSpan.textContent;
+    const preco = selectedPriceSpan.textContent;
+
+    if (!phone.match(/^\d{9}$/)) {
+      alert('Insira um número válido com 9 dígitos (sem o código do país).');
+      return;
+    }
+
+    if (comprovativo.length < 10) {
+      alert('Por favor, insira o comprovativo da transferência com detalhes.');
+      return;
+    }
+
+    const msg = `Olá! Quero comprar o pacote *${pacote}* no valor de *${preco}*.\nNúmero: *258${phone}*\nPagamento: *${method}*\n\nComprovativo:\n${comprovativo}\n\nObrigado!`;
+    // Número do WhatsApp para vendas:
+    const waNumber = '258844002939';
+
+    const url = `https://wa.me/${waNumber}?text=${encodeURIComponent(msg)}`;
+    window.open(url, '_blank');
+
+    modal.style.display = 'none';
+    purchaseForm.reset();
+  });
+</script>
+
+</body>
+</html>
